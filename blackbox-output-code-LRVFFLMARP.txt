@@ -1,0 +1,10 @@
+supermercado-premium/
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── app.js
+│   └── inventory.js
+├── assets/
+│   └── images/
+└── README.md

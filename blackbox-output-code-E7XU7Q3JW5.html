@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Supermercado Digital Premium - Tu experiencia de compra de alta gama">
+    <title>🛒 Supermercado Premium | Compra Online</title>
+    
+    <!-- Google Fonts - Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Hoja de estilos principal -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Overlay para menú móvil -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Carrito lateral -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Tu Carrito</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Items del carrito se cargan aquí -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Tu carrito está vacío</p>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Impuesto (16%)</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i>
+                Proceder al Pago
+            </button>
+        </div>
+    </aside>
+
+    <!-- Header Premium -->
+    <header class="header">
+        <div class="header-container">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <a href="#" class="logo">
+                <span class="logo-icon">🛒</span>
+                <span class="logo-text">Premium<span class="logo-accent">Market</span></span>
+            </a>
+            
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar productos, marcas, categorías..."
+                        autocomplete="off"
+                    >
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <!-- Sugerencias en tiempo real -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="action-btn" id="wishlistBtn">
+                    <i class="far fa-heart"></i>
+                    <span class="badge">0</span>
+                </button>
+                <button class="action-btn cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge cart-count" id="cartCount">0</span>
+                </button>
+                <div class="user-menu">
+                    <button class="action-btn user-btn">
+                        <i class="far fa-user"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación principal -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-header">
+                <span class="logo-text">Premium<span class="logo-accent">Market</span></span>
+                <button class="close-nav" id="closeNav">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active" data-category="all">
+                    <a href="#">
+                        <i class="fas fa-th-large"></i>
+                        <span>Todos los Productos</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="fresh">
+                    <a href="#">
+                        <i class="fas fa-leaf"></i>
+                        <span>Frescos & Orgánicos</span>
+                        <span class="nav-badge">Nuevo</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="premium">
+                    <a href="#">
+                        <i class="fas fa-crown"></i>
+                        <span>Productos Premium</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="imported">
+                    <a href="#">
+                        <i class="fas fa-plane"></i>
+                        <span>Importados</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="offers">
+                    <a href="#">
+                        <i class="fas fa-fire"></i>
+                        <span>Ofertas del Día</span>
+                        <span class="nav-badge hot">🔥</span>
+                    </a>
+                </li>
+                <li class="nav-divider"></li>
+                <li class="nav-item" data-category="beverages">
+                    <a href="#">
+                        <i class="fas fa-wine-glass"></i>
+                        <span>Bebidas</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="dairy">
+                    <a href="#">
+                        <i class="fas fa-cheese"></i>
+                        <span>Lácteos</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="bakery">
+                    <a href="#">
+                        <i class="fas fa-bread-slice"></i>
+                        <span>Panadería</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="frozen">
+                    <a href="#">
+                        <i class="fas fa-snowflake"></i>
+                        <span>Congelados</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="cleaning">
+                    <a href="#">
+                        <i class="fas fa-broom"></i>
+                        <span>Limpieza</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-category="hygiene">
+                    <a href="#">
+                        <i class="fas fa-pump-soap"></i>
+                        <span>Higiene Personal</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="nav-footer">
+                <div class="nav-contact">
+                    <i class="fas fa-phone"></i>
+                    <span>800-PREMIUM</span>
+                </div>
+                <div class="nav-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">✨ Experiencia Premium</span>
+            <h1>Tu Supermercado<br>de Confianza</h1>
+            <p>Productos seleccionados de la más alta calidad, entregados en la puerta de tu hogar con el cuidado que mereces.</p>
+            <div class="hero-cta">
+                <a href="#products" class="btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    Explorar Productos
+                </a>
+                <a href="#categories" class="btn-secondary">
+                    <i class="fas fa-play"></i>
+                    Ver Categorías
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Productos Premium</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Marcas Exclusivas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">24h</span>
+                    <span class="stat-label">Entrega Express</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image">
+                <div class="floating-card card-1">
+                    <i class="fas fa-check-circle"></i>
+                    <span>100% Fresco</span>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-truck"></i>
+                    <span>Envío Gratis</span>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Calidad Garantizada</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtros rápidos -->
+    <section class="quick-filters">
+        <div class="container">
+            <div class="filter-chips" id="filterChips">
+                <button class="chip active" data-filter="all">
+                    <i class="fas fa-star"></i>
+                    Todos
+                </button>
+                <button class="chip" data-filter="organic">
+                    <i class="fas fa-leaf"></i>
+                    Orgánico
+                </button>
+                <button class="chip" data-filter="premium">
+                    <i class="fas fa-crown"></i>
+                    Premium
+                </button>
+                <button class="chip" data-filter="imported">
+                    <i class="fas fa-plane"></i>
+                    Importado
+                </button>
+                <button class="chip" data-filter="offer">
+                    <i class="fas fa-fire"></i>
+                    Oferta
+                </button>
+            </div>
+            
+            <div class="sort-options">
+                <label for="sortSelect">Ordenar por:</label>
+                <select id="sortSelect">
+                    <option value="featured">Destacados</option>
+                    <option value="price-low">Precio: Menor a Mayor</option>
+                    <option value="price-high">Precio: Mayor a Menor</option>
+                    <option value="name">Nombre A-Z</option>
+                    <option value="newest">Más Recientes</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <main class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Catálogo Premium</h2>
+                <p>Descubre nuestra selección exclusiva de productos de alta calidad</p>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargan dinámicamente con JavaScript -->
+            </div>
+            
+            <div class="load-more">
+                <button class="btn-load" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i>
+                    Cargar Más Productos
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de producto -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenido del modal -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Premium -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="#" class="logo">
+                            <span class="logo-icon">🛒</span>
+                            <span class="logo-text">Premium<span class="logo-accent">Market</span></span>
+                        </a>
+                        <p>Tu supermercado de confianza con productos seleccionados de la más alta calidad.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Categorías</h4>
+                        <ul>
+                            <li><a href="#">Frescos & Orgánicos</a></li>
+                            <li><a href="#">Bebidas Premium</a></li>
+                            <li><a href="#">Lácteos Especiales</a></li>
+                            <li><a href="#">Panadería Artesanal</a></li>
+                            <li><a href="#">Productos Importados</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h4>Información</h4>
+                        <ul>
+                            <li><a href="#">Sobre Nosotros</a></li>
+                            <li><a href="#">Política de Calidad</a></li>
+                            <li><a href="#">Términos y Condiciones</a></li>
+                            <li><a href="#">Política de Privacidad</a></li>
+                            <li><a href="#">Preguntas Frecuentes</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-contact">
+                        <h4>Contacto</h4>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Avenida Premium 123, Ciudad</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>800-PREMIUM (773-7486)</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hola@premiummarket.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Lun-Sáb: 8:00 - 21:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 PremiumMarket. Todos los derechos reservados.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/inventory.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
